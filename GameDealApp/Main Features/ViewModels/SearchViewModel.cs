@@ -19,10 +19,17 @@ namespace GameDealApp.Main_Features.ViewModels
             service = _service;
         }
 
-        [ObservableProperty]
-        public string? gameName;
-
         public ObservableCollection<SearchedGame> ListSearched { get; } = new ObservableCollection<SearchedGame>();
+
+
+        [ObservableProperty]
+        SearchedGame? selectedGame;
+
+        partial void OnSelectedGameChanged(SearchedGame? value)
+        {
+           AppId = value?.ItemId ?? 0;
+        }
+
 
         [RelayCommand]
         public async Task GetSearchResult()
@@ -36,21 +43,34 @@ namespace GameDealApp.Main_Features.ViewModels
                 ListSearched.Clear();
 
                 var list = await service.GetSteamSearchedGamesAsync(GameName);
+                await Task.Delay(2000); 
 
                 if (list == null || list.Count == 0) return;
 
-                foreach (var item in list)
-                    ListSearched.Add(item);
+                foreach (var item in list) ListSearched.Add(item);
 
             }
             catch (Exception ex)
             {
-               
+                await Shell.Current.DisplayAlertAsync("Error", ex.Message, "Ok");
             }
             finally
             {
                 IsBusy = false;
             }
         }
+
+        [RelayCommand]
+        async Task GoToDetailsAsync()
+        {
+            if (AppId == 0) return;
+
+            
+            await Shell.Current.GoToAsync(nameof(DetailsPage), true, new Dictionary<string, object>
+            {
+                { "AppId", AppId }
+            });
+        }
+
     }
 }

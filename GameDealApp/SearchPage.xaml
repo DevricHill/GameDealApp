@@ -6,7 +6,8 @@
         xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
         xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
         x:DataType="viewmodel:SearchViewModel"
-             Title="SearchPage">
+        x:Name="Search"
+        Title="SearchPage">
 
 
     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Padding="40">
@@ -15,7 +16,7 @@
 
         <Border Grid.Row="2">
 
-            <CollectionView ItemsSource="{Binding ListSearched}" SelectionMode="Single">
+            <CollectionView ItemsSource="{Binding ListSearched}" SelectedItem="{Binding SelectedGame}" SelectionMode="Single">
 
                 <CollectionView.EmptyView>
 
@@ -27,7 +28,7 @@
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="model:SearchedGame">
-                        <Border >
+                        <Border>
 
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup Name="CommonStates">
@@ -52,18 +53,21 @@
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
 
-                            <Grid ColumnDefinitions="*, *, *">
+                            <Grid ColumnDefinitions="*, 0.25*, 0.25*" ColumnSpacing="30">
 
                                 <VerticalStackLayout x:Name="ImageColumn" Grid.Column="0" Grid.ColumnSpan="3">
-                                    <Image Source="{Binding Image}" WidthRequest="231" HeightRequest="108" Aspect="AspectFill"/>
+                                    <Image Source="{Binding Image}" WidthRequest="231" HeightRequest="87" Aspect="AspectFill" HorizontalOptions="Fill" VerticalOptions="Fill"/>
                                 </VerticalStackLayout>
 
                                 <Grid Grid.Column="1" x:Name="InfoColumn" RowDefinitions="Auto,Auto,Auto">
-                                    <Label Grid.Row="0" Text="{Binding ItemName}"/>
-                                    <Label Grid.Row="1" Text="{Binding PriceText}"/>
+                                    <Label Grid.Row="0" Text="{Binding ItemName}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                    <Label Grid.Row="1" Text="{Binding PriceText}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                    
                                 </Grid>
 
-                                <Button x:Name="ButtonColumn" Grid.Column="2" Text="Show More"/>
+                                <Button x:DataType="viewmodel:SearchViewModel" x:Name="ButtonColumn" Grid.Column="2" Text="Show More" HorizontalOptions="Center" VerticalOptions="Center" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:SearchViewModel}}, Path=GoToDetailsCommand,
+                                        x:DataType='viewmodel:SearchViewModel'}"/>
 
                             </Grid>
                         </Border>

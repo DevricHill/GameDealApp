@@ -23,22 +23,26 @@ namespace GameDealApp
     		builder.Logging.AddDebug();
 #endif
             builder.Services.AddSingleton<IConnectivity>(Connectivity.Current);
+            builder.Services.AddSingleton<HttpClient>();
 
-            builder.Services.AddSingleton<BaseViewModel>();
             builder.Services.AddSingleton<MenuViewModel>();
+            builder.Services.AddTransient<SearchViewModel>();
             builder.Services.AddSingleton<SteamViewModel>();
-            builder.Services.AddSingleton<DetailsViewModel>();
-            builder.Services.AddSingleton<SearchViewModel>();
+            builder.Services.AddSingleton<BaseViewModel>();
+            builder.Services.AddTransient<DetailsViewModel>();
+            
 
             builder.Services.AddSingleton<SteamServices>();
             builder.Services.AddSingleton<AppDetailsService>();
             builder.Services.AddSingleton<SearchService>();
 
-            builder.Services.AddSingleton<HttpClient>();
+           
 
             builder.Services.AddSingleton<MainPage>();
-            builder.Services.AddSingleton<DetailsPage>();
+            builder.Services.AddTransient<SearchPage>();
+            builder.Services.AddTransient<DetailsPage>();
             builder.Services.AddSingleton<FeaturedPage>();
+
             
 
             return builder.Build();

@@ -28,12 +28,7 @@ namespace GameDealApp.Main_Features.ViewModels
 
         partial void OnSelectedItemChanged(FeaturedItem? value)
         {
-            if(value == null)
-            {
-                selectedItem = null;
-                return;
-            }
-            selectedItem = value;
+            AppId = value?.Id ?? 0;
         }
 
         [RelayCommand]
@@ -73,13 +68,13 @@ namespace GameDealApp.Main_Features.ViewModels
 
         [RelayCommand]
 
-        async Task GoToDetailsAsync(FeaturedItem featuredItem)
+        async Task GoToDetailsAsync()
         {
-            if(featuredItem == null) return;
+            if(AppId == 0) return;
 
             await Shell.Current.GoToAsync(nameof(DetailsPage), true, new Dictionary<string, object>
             {
-                { "FeaturedItem", featuredItem }
+                { "AppId", AppId }
             });
         }
 

@@ -11,12 +11,22 @@ namespace GameDealApp.Main_Features.ViewModels
         string gameName;
 
         [ObservableProperty]
-        string appId;
+        int appId;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotBusy))]
         bool isBusy;
 
         public bool IsNotBusy { get { return !IsBusy; } }
+
+        partial void OnAppIdChanged(int value)
+        {
+            AppIdChange(value);
+        }
+
+        protected virtual void AppIdChange(int value) 
+        { 
+        }
+
     }
 }

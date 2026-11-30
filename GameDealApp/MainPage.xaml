@@ -5,7 +5,7 @@
              xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
              xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
              x:DataType="viewmodel:MenuViewModel"
-             x:Name="FeaturedPage"
+             x:Name="Menu"
              BackgroundColor="#141517"
              >
     <Grid RowDefinitions="0.25*,*,*">

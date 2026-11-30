@@ -19,6 +19,7 @@
         
         <CollectionView 
             SelectionMode="Single" 
+            SelectedItem="{Binding SelectedItem}"
             Grid.Row="1" 
             x:DataType="viewmodel:SteamViewModel" 
             ItemsSource="{Binding FeaturedItemList}" 
@@ -187,8 +188,8 @@
                                 BackgroundColor="LightGreen"
                                 
                                 Command="{Binding Source={x:Reference Featured},
-                                         Path=BindingContext.GoToDetailsCommand}"
-                                CommandParameter="{Binding .}"
+                                Path=BindingContext.GoToDetailsCommand,
+                                x:DataType={x:Null}}"
                                 />
                         </Grid>
                     </Border>

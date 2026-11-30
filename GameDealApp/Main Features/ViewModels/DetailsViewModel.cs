@@ -9,7 +9,7 @@ using System.Text;
 
 namespace GameDealApp.Main_Features.ViewModels
 {
-    [QueryProperty(nameof(Item), "FeaturedItem")]
+    [QueryProperty(nameof(AppId), "AppId")]
     public partial class DetailsViewModel : BaseViewModel
     {
         IConnectivity connectivity;
@@ -24,14 +24,11 @@ namespace GameDealApp.Main_Features.ViewModels
         }
 
         [ObservableProperty]
-        FeaturedItem? item;
-
-        [ObservableProperty]
         AppDetails? currentDetails;
 
-        partial void OnItemChanged(FeaturedItem value)
+        protected override void AppIdChange(int value)
         {
-            if (value == null) return;
+            if (value == 0) return;
             GetAppDetailsCommand.Execute(null);
         }
 
@@ -42,12 +39,12 @@ namespace GameDealApp.Main_Features.ViewModels
 
             if (connectivity.NetworkAccess != NetworkAccess.Internet) return;
 
-            if (Item == null) return;
+            if (AppId == 0) return;
 
             try
             {
                 IsBusy = true;
-                CurrentDetails = await appDetailsService.GetAppDetailsAsync(Item.Id.ToString());
+                CurrentDetails = await appDetailsService.GetAppDetailsAsync(AppId.ToString());
 
                 await Task.Delay(2000);
             }
