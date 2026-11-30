@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameDealApp.MainPage"
+             xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
+             xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
+             x:DataType="viewmodel:MenuViewModel"
+             x:Name="FeaturedPage"
+             BackgroundColor="#141517"
+             >
+    <Grid RowDefinitions="0.25*,*,*">
+        
+        <VerticalStackLayout Grid.Row="0">
+            <Label Text="Check Out Games" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="20" Padding="64" MaximumWidthRequest="800">
+            <Button Text="Featured Games" Command="{Binding GoToFeaturedCommand}"/>
+            <Button Text="Search for a Game" Command="{Binding GoToSearchCommand}"/>
+            <Button Text="Favorites"/>
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

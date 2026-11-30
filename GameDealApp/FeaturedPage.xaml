@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <ContentPage
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+            x:Class="GameDealApp.FeaturedPage"
+            xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
+            xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
+            x:DataType="viewmodel:SteamViewModel"
+            x:Name="Featured"
+            BackgroundColor="#141517"
+            Title="FeaturedPage">
+
+
+    <Grid 
+        RowDefinitions="Auto, *, Auto"  
+        Padding="30"
+        RowSpacing="30">
+        
+        <CollectionView 
+            SelectionMode="Single" 
+            Grid.Row="1" 
+            x:DataType="viewmodel:SteamViewModel" 
+            ItemsSource="{Binding FeaturedItemList}" 
+            HorizontalScrollBarVisibility="Always"
+            Margin="10">
+
+            <CollectionView.EmptyView>
+
+                <StackLayout 
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" 
+                    WidthRequest="200" 
+                    HeightRequest="200">
+
+                    <Image 
+                        Source="nodata.png" 
+                        Aspect="AspectFill" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center"/>
+
+                </StackLayout>
+
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate 
+                    x:DataType="model:FeaturedItem">
+
+                    <Border 
+                        Padding="8" 
+                        StrokeThickness="1" 
+                        StrokeShape="RoundRectangle 12" 
+                        BackgroundColor="#103B45"
+                        Margin="0,0,0,6"
+                        >
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup 
+                                Name="Normal">
+
+                                <VisualState 
+                                    Name="Normal">
+
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" 
+                                                Value="#16505E"/>
+                                        <Setter TargetName="ImageColumn"  Property="Grid.ColumnSpan" Value="3"/>
+                                        <Setter TargetName="InfoColumn"   Property="IsVisible"       Value="False" />
+                                        <Setter TargetName="ButtonColumn" Property="IsVisible"       Value="False"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#16505E" />
+                                        <Setter TargetName="ImageColumn"    Property="Grid.ColumnSpan" Value="1" />
+                                        <Setter TargetName="InfoColumn"     Property="IsVisible"       Value="True" />
+                                        <Setter TargetName="ButtonColumn"   Property="IsVisible"       Value="True"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid 
+                            ColumnDefinitions="*, *, *"
+                            Padding="0"
+                            ColumnSpacing="16"
+                            HeightRequest="215"
+                            >
+
+                            <VerticalStackLayout 
+                                x:Name="ImageColumn" 
+                                Grid.Column="0" 
+                                Grid.ColumnSpan="3" 
+                                Spacing="10">
+                                <Image
+                                    Source="{Binding HeaderImage}"
+                                    WidthRequest="460"
+                                    HeightRequest="215"
+                                    Aspect="AspectFit"
+                                    HorizontalOptions="Fill"
+                                    VerticalOptions="Fill"
+                                    />
+                            </VerticalStackLayout>
+
+                            <Grid 
+                                x:Name="InfoColumn"
+                                Grid.Column="1" 
+                                IsVisible="False"
+                                RowDefinitions="0.25*, 0.25*, 0.25*,0.25*" 
+                                ColumnDefinitions="Auto, *"
+                                RowSpacing="10"
+                                ColumnSpacing="10"
+                                >
+                                <Label 
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Text="Game Name:"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+                                <Label 
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Text="{Binding Name}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Text="Current Steam Price:"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Text="{Binding FinalPrice, StringFormat='{0:C}', TargetNullValue='Free'}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+
+                                <Label
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Text="Original Steam Price:"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+                                <Label
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Text="{Binding OriginalPrice, StringFormat='{0:C}', TargetNullValue='Free'}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+
+                                <Label
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Text="Discounted Steam Price:"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+                                <Label
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Text="{Binding DiscountPercent, StringFormat='-{0}% off', TargetNullValue='N/A'}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    />
+
+                            </Grid>
+                            <Button 
+                                x:Name="ButtonColumn"
+                                IsVisible="False"
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Text="Get More Details"
+                                WidthRequest="200"
+                                HeightRequest="45"
+                                BackgroundColor="LightGreen"
+                                
+                                Command="{Binding Source={x:Reference Featured},
+                                         Path=BindingContext.GoToDetailsCommand}"
+                                CommandParameter="{Binding .}"
+                                />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button x:DataType="viewmodel:SteamViewModel" Grid.Row="0" Command="{Binding GetSteamFeaturedResponsesCommand}" Text="Reload"/>
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Grid.RowSpan="2" Grid.ColumnSpan="2"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="GameDealApp.DetailsPage"
+             Title="DetailsPage"
+             xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
+             xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
+             x:DataType="viewmodel:DetailsViewModel"
+             >
+
+    <VerticalStackLayout>
+    <Grid 
+         RowDefinitions="Auto,*,*"
+            ColumnDefinitions="Auto, *"
+            ColumnSpacing="10"
+            Padding="10"
+            >
+        
+        <Image
+            Grid.Row="0"
+            Grid.Column="0"
+            Source="{Binding CurrentDetails.HeaderImage}"
+            Aspect="AspectFit"
+                WidthRequest="1000"
+            />
+
+        <Border 
+            Grid.Row="0" 
+            Grid.Column="1"
+            Padding="20" 
+            StrokeThickness="5" 
+            StrokeShape="RoundRectangle 12" 
+            BackgroundColor="DarkCyan"
+            Margin="0,0,0,0"
+            >
+
+
+            <Grid
+            RowDefinitions="*, *, *, *, *"
+            ColumnDefinitions="0.5*, 0.5*"
+            RowSpacing="25"
+            >
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Text="{Binding CurrentDetails.Name}"
+                    HorizontalTextAlignment="Center"
+                    FontSize="36"
+                />
+
+                <Label 
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Text="{Binding CurrentDetails.ShortDescription}"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                />
+
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Text="{Binding CurrentDetails.GetGenreText}"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                />
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Text="{Binding CurrentDetails.GetCategoriesText}"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                />
+
+                <Label
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Text="Release Date:"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                />
+                <Label
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Text="{Binding CurrentDetails.ReleaseDate.Date}"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                />
+
+                <Label 
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    Text="Age Restrictions:"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                />
+                <Label
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Text="{Binding CurrentDetails.GetESRB, TargetNullValue='Not Avaliable'}"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                />
+
+
+            </Grid>
+        </Border>
+
+        <Grid 
+            Grid.Row="1"
+            Grid.Column="0">
+            
+            <VerticalStackLayout
+                Spacing="8"
+                Margin="0,16,0,0"
+                IsVisible="{Binding CurrentDetails.HasTrailer, FallbackValue=False}"
+                >
+
+            <Label
+                Text="{Binding CurrentDetails.Trailer.Name}"
+                TextColor="#A9C7CF"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                />
+
+            <toolkit:MediaElement
+                    x:Name="TrailerPlayer"
+                    Source="{Binding CurrentDetails.Trailer.HlsH264}"
+                    ShouldAutoPlay="False"
+                    ShouldShowPlaybackControls="True"
+                    WidthRequest="854"
+                    HeightRequest="480"
+                    HorizontalOptions="Start"
+                    />
+            </VerticalStackLayout>
+            
+        </Grid>
+
+    </Grid>
+    </VerticalStackLayout>
+</ContentPage>
