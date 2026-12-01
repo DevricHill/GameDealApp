@@ -8,11 +8,11 @@
              x:Name="Menu"
              BackgroundColor="#141517"
              >
-    <Grid RowDefinitions="0.25*,*,*">
+    <Grid RowDefinitions="0.15*,*,*">
         
-        <VerticalStackLayout Grid.Row="0">
-            <Label Text="Check Out Games" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-        </VerticalStackLayout>
+        <Border Grid.Row="0">
+            <Label Text="Check Out The Games" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="36" BackgroundColor="#103B45"/>
+        </Border>
 
         <VerticalStackLayout Grid.Row="1" Spacing="20" Padding="64" MaximumWidthRequest="800">
             <Button Text="Featured Games" Command="{Binding GoToFeaturedCommand}"/>

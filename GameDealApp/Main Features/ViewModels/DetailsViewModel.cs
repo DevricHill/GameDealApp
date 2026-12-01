@@ -35,9 +35,13 @@ namespace GameDealApp.Main_Features.ViewModels
         [RelayCommand]
         async Task GetAppDetailsAsync()
         {
-           
 
-            if (connectivity.NetworkAccess != NetworkAccess.Internet) return;
+
+            if (connectivity.NetworkAccess != NetworkAccess.Internet)
+            {
+                await Shell.Current.DisplayAlertAsync("No Internet", "Please connect to the interent!", "Ok");
+                return;
+            }
 
             if (AppId == 0) return;
 

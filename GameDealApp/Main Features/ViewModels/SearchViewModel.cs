@@ -13,10 +13,12 @@ namespace GameDealApp.Main_Features.ViewModels
     public partial class SearchViewModel : BaseViewModel
     {
         SearchService service;
+        IConnectivity connectivity;
 
-        public SearchViewModel(SearchService _service)
+        public SearchViewModel(SearchService _service, IConnectivity _connectivity)
         {
             service = _service;
+            connectivity = _connectivity;
         }
 
         public ObservableCollection<SearchedGame> ListSearched { get; } = new ObservableCollection<SearchedGame>();
@@ -35,7 +37,18 @@ namespace GameDealApp.Main_Features.ViewModels
         public async Task GetSearchResult()
         {
             if (IsBusy) return;
-            if (string.IsNullOrEmpty(GameName)) return;
+
+            if (string.IsNullOrEmpty(GameName)) 
+            {
+                await Shell.Current.DisplayAlertAsync("Unfilled Searchbar", "Please fill in the search bar with the gane you want to find.", "Ok");
+                return; 
+            }
+
+            if(connectivity.NetworkAccess != NetworkAccess.Internet)
+            {
+                await Shell.Current.DisplayAlertAsync("No Internet", "Please connect to the interent!", "Ok");
+                return;
+            }
 
             try
             {
@@ -43,7 +56,6 @@ namespace GameDealApp.Main_Features.ViewModels
                 ListSearched.Clear();
 
                 var list = await service.GetSteamSearchedGamesAsync(GameName);
-                await Task.Delay(2000); 
 
                 if (list == null || list.Count == 0) return;
 

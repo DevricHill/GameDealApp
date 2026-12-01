@@ -7,11 +7,12 @@
         xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
         x:DataType="viewmodel:SearchViewModel"
         x:Name="Search"
-        Title="SearchPage">
+        Title="SearchPage"
+        BackgroundColor="#141517">
 
 
     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Padding="40">
-        <SearchBar Grid.Row="0" Text="{Binding GameName}" SearchCommand="{Binding GetSearchResultCommand}"/>
+        <SearchBar Grid.Row="0" Text="{Binding GameName}" SearchCommand="{Binding GetSearchResultCommand}" TextColor="#A9C7CF" BackgroundColor="White" SearchIconColor="#A9C7CF"/>
 
 
         <Border Grid.Row="2">
@@ -35,7 +36,7 @@
 
                                     <VisualState Name="Normal">
                                         <VisualState.Setters>
-                                            <Setter TargetName="ImageColumn" Property="Grid.ColumnSpan" Value="3"/>
+                                            <Setter TargetName="ImageColumn" Property="Grid.RowSpan" Value="3"/>
                                             <Setter TargetName="InfoColumn" Property="IsVisible" Value="False"/>
                                             <Setter TargetName="ButtonColumn" Property="IsVisible" Value="False"/>
                                         </VisualState.Setters>
@@ -43,7 +44,7 @@
 
                                     <VisualState Name="Selected">
                                         <VisualState.Setters>
-                                            <Setter TargetName="ImageColumn" Property="Grid.ColumnSpan" Value="1"/>
+                                            <Setter TargetName="ImageColumn" Property="Grid.RowSpan" Value="1"/>
                                             <Setter TargetName="InfoColumn" Property="IsVisible" Value="True"/>
                                             <Setter TargetName="ButtonColumn" Property="IsVisible" Value="True"/>
 
@@ -53,21 +54,20 @@
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
 
-                            <Grid ColumnDefinitions="*, 0.25*, 0.25*" ColumnSpacing="30">
+                            <Grid RowDefinitions="Auto, *, Auto" RowSpacing="2" Padding="5" Background="#103B45">
 
-                                <VerticalStackLayout x:Name="ImageColumn" Grid.Column="0" Grid.ColumnSpan="3">
-                                    <Image Source="{Binding Image}" WidthRequest="231" HeightRequest="87" Aspect="AspectFill" HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                                <VerticalStackLayout x:Name="ImageColumn" Grid.Row="0" Grid.RowSpan="3">
+                                    <Image Source="{Binding Image}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" MaximumWidthRequest="920"/>
                                 </VerticalStackLayout>
 
-                                <Grid Grid.Column="1" x:Name="InfoColumn" RowDefinitions="Auto,Auto,Auto">
-                                    <Label Grid.Row="0" Text="{Binding ItemName}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                    <Label Grid.Row="1" Text="{Binding PriceText}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                <Grid Grid.Row="1" x:Name="InfoColumn" RowDefinitions="Auto,Auto,Auto" Padding="10" MaximumWidthRequest="920" VerticalOptions="Center" HorizontalOptions="Center">
+                                    <Label Grid.Row="0" Text="{Binding ItemName}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
+                                    <Label Grid.Row="1" Text="{Binding PriceText}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
                                     
                                 </Grid>
 
-                                <Button x:DataType="viewmodel:SearchViewModel" x:Name="ButtonColumn" Grid.Column="2" Text="Show More" HorizontalOptions="Center" VerticalOptions="Center" 
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:SearchViewModel}}, Path=GoToDetailsCommand,
-                                        x:DataType='viewmodel:SearchViewModel'}"/>
+                                <Button x:DataType="viewmodel:SearchViewModel" x:Name="ButtonColumn" Grid.Row="2" Text="Show More Details" HorizontalOptions="Center" VerticalOptions="Center" 
+                                        Command="{Binding Source={x:Reference Search}, Path=BindingContext.GoToDetailsCommand, x:DataType={x:Null}}"/>
 
                             </Grid>
                         </Border>

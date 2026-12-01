@@ -7,19 +7,19 @@
              xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
              xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
              x:DataType="viewmodel:DetailsViewModel"
-             >
+             BackgroundColor="#141517">
 
     <ScrollView>
-        <Grid RowDefinitions="Auto,*,*" ColumnDefinitions="Auto, *" ColumnSpacing="10" Padding="10">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10" Padding="5">
             
             <!--Game Display-->
-            <Image Grid.Row="0" Grid.Column="0" Source="{Binding CurrentDetails.HeaderImage}" Aspect="AspectFit" WidthRequest="1000"/>
-            
-            <Border Grid.Row="0" Grid.Column="1" Padding="20" StrokeThickness="5" StrokeShape="RoundRectangle 12" BackgroundColor="DarkCyan" Margin="0,0,0,0">
-                <Grid RowDefinitions="*, *, *, *, *" ColumnDefinitions="0.5*, 0.5*" RowSpacing="25">
-                    <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding CurrentDetails.Name}" HorizontalTextAlignment="Center" FontSize="36"/>
+            <Image Grid.Row="0" Source="{Binding CurrentDetails.HeaderImage}" MaximumWidthRequest="900" MaximumHeightRequest="500"/>
 
-                    <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding CurrentDetails.ShortDescription}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+            <Border Grid.Row="1" Padding="20" StrokeThickness="2" StrokeShape="RoundRectangle 12" BackgroundColor="DarkCyan" MaximumWidthRequest="920">
+                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="5">
+
+                    <Label Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding CurrentDetails.Name}" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding CurrentDetails.ShortDescription}" HorizontalTextAlignment="Center"/>
 
                     <Label Grid.Row="2" Grid.Column="0" Text="{Binding CurrentDetails.GetGenreText}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                     <Label Grid.Row="2" Grid.Column="1" Text="{Binding CurrentDetails.GetCategoriesText}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
@@ -34,18 +34,18 @@
             </Border>
             
             <!--Game Trailer-->
-            <Grid Grid.Row="1" Grid.Column="0">
+            <Grid Grid.Row="2">
                 <VerticalStackLayout Spacing="8" Margin="0,16,0,0" IsVisible="{Binding CurrentDetails.HasTrailer, FallbackValue=False}">
                     <Label Text="{Binding CurrentDetails.Trailer.Name}" TextColor="#A9C7CF" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
 
                     <toolkit:MediaElement x:Name="TrailerPlayer" Source="{Binding CurrentDetails.Trailer.HlsH264}" ShouldAutoPlay="False" ShouldShowPlaybackControls="True"
-                    WidthRequest="854" HeightRequest="480" HorizontalOptions="Start"/>
+                    HeightRequest="{OnIdiom Phone=200, Default=720}" Aspect="AspectFill"  MaximumWidthRequest="900"/>
                 </VerticalStackLayout>
 
             </Grid>
 
             <!--Game Different Cost-->
-            <Grid>
+            <Grid Grid.Row="3">
                 
             </Grid>
 

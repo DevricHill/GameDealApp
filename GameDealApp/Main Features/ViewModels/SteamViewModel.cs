@@ -35,9 +35,10 @@ namespace GameDealApp.Main_Features.ViewModels
         async Task GetSteamFeaturedResponsesAsync()
         {
             if (IsBusy) return;
+
             if (connectivity.NetworkAccess != NetworkAccess.Internet)
-            { 
-                await Shell.Current.DisplayAlertAsync("Error", "No internet, try again later!", "Ok");
+            {
+                await Shell.Current.DisplayAlertAsync("No Internet", "Please connect to the interent!", "Ok");
                 return;
             }
 
@@ -45,7 +46,6 @@ namespace GameDealApp.Main_Features.ViewModels
             {
                 IsBusy = true;
                 var list = await steamServices.GetSteamFeaturedResponseAsync();
-                await Task.Delay(2000);
                 FeaturedItemList.Clear();
 
                 foreach (var response in list)
@@ -58,7 +58,7 @@ namespace GameDealApp.Main_Features.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlertAsync("Error", $"Could not get games: {ex.Message}", "Ok");
+                await Shell.Current.DisplayAlertAsync("Error", $"Could retrieve info: {ex.Message}", "Ok");
             }
             finally
             {

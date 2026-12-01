@@ -19,8 +19,8 @@ namespace GameDealApp.Main_Features.Models
         [JsonPropertyName("release_date")] public ReleaseDate? ReleaseDate { get; set; }
         [JsonPropertyName("ratings")] public AgeRating? Ratings { get; set; }
 
-        [JsonIgnore] public string? GetGenreText { get { return Genres.Count == 0 || Genres == null ? null : string.Join(", ", Genres.Select(g => g.Description)); } }
-        [JsonIgnore] public string? GetCategoriesText { get { return Categories.Count == 0 || Categories == null ? null : string.Join(", ", Categories.Select(c => c.Description)); } }
+        [JsonIgnore] public string? GetGenreText { get { return Genres == null || Genres.Count == 0 ? null : string.Join(", ", Genres.Select(g => g.Description)); } }
+        [JsonIgnore] public string? GetCategoriesText { get { return Categories == null || Categories.Count == 0 ? null : string.Join(", ", Categories.Select(c => c.Description)); } }
 
         [JsonIgnore] public Movies? Trailer => GameMovies?.FirstOrDefault(m => m.Highlight) ?? GameMovies?.FirstOrDefault();
 
