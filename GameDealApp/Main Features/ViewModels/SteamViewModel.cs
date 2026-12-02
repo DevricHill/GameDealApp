@@ -18,8 +18,6 @@ namespace GameDealApp.Main_Features.ViewModels
         {
             steamServices = _steamServices;
             connectivity = _connectivity;
-
-            GetSteamFeaturedResponsesAsync();
         }
 
         public ObservableCollection<FeaturedItem> FeaturedItemList { get; } = new ObservableCollection<FeaturedItem>();

@@ -16,7 +16,7 @@ namespace GameDealApp.Main_Features.Models
         public decimal Price {  get; set; }
         public DateTime TimeAdded { get; set; }
 
-        [NotMapped] public string PriceText { get { return $"{Price:C}"; } }
+        [NotMapped] public string PriceText { get { return Price > 0 ? $"{Price:C}" : "Free"; } }
 
     }
 }
