@@ -18,6 +18,8 @@ namespace GameDealApp.Main_Features.ViewModels
         {
             steamServices = _steamServices;
             connectivity = _connectivity;
+
+            GetSteamFeaturedResponsesAsync();
         }
 
         public ObservableCollection<FeaturedItem> FeaturedItemList { get; } = new ObservableCollection<FeaturedItem>();
@@ -70,6 +72,7 @@ namespace GameDealApp.Main_Features.ViewModels
 
         async Task GoToDetailsAsync()
         {
+
             if(AppId == 0) return;
 
             await Shell.Current.GoToAsync(nameof(DetailsPage), true, new Dictionary<string, object>

@@ -10,12 +10,12 @@
              BackgroundColor="#141517">
 
     <ScrollView>
-        <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10" Padding="5">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10" Padding="5">
             
             <!--Game Display-->
-            <Image Grid.Row="0" Source="{Binding CurrentDetails.HeaderImage}" MaximumWidthRequest="900" MaximumHeightRequest="500"/>
+            <Image Grid.Row="0" Source="{Binding CurrentDetails.HeaderImage}" MaximumWidthRequest="{OnIdiom Phone=900}" MaximumHeightRequest="{OnIdiom Phone=500}"/>
 
-            <Border Grid.Row="1" Padding="20" StrokeThickness="2" StrokeShape="RoundRectangle 12" BackgroundColor="DarkCyan" MaximumWidthRequest="920">
+            <Border Grid.Row="1" Padding="20" StrokeThickness="2" StrokeShape="RoundRectangle 12" BackgroundColor="DarkCyan" MaximumWidthRequest="{OnIdiom Phone=920}">
                 <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="5">
 
                     <Label Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding CurrentDetails.Name}" HorizontalTextAlignment="Center"/>
@@ -39,14 +39,14 @@
                     <Label Text="{Binding CurrentDetails.Trailer.Name}" TextColor="#A9C7CF" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
 
                     <toolkit:MediaElement x:Name="TrailerPlayer" Source="{Binding CurrentDetails.Trailer.HlsH264}" ShouldAutoPlay="False" ShouldShowPlaybackControls="True"
-                    HeightRequest="{OnIdiom Phone=200, Default=720}" Aspect="AspectFill"  MaximumWidthRequest="900"/>
+                    HeightRequest="{OnIdiom Phone=200}" Aspect="AspectFill"  MaximumWidthRequest="900"/>
                 </VerticalStackLayout>
 
             </Grid>
 
             <!--Game Different Cost-->
             <Grid Grid.Row="3">
-                
+                <Button Text="Save as Favorite" Command="{Binding CheckOnFavoriteCommand}"/>
             </Grid>
 
         </Grid>

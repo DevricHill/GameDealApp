@@ -18,6 +18,7 @@ namespace GameDealApp.Main_Features.Models
         [JsonPropertyName("movies")] public List<Movies> GameMovies { get; set; }
         [JsonPropertyName("release_date")] public ReleaseDate? ReleaseDate { get; set; }
         [JsonPropertyName("ratings")] public AgeRating? Ratings { get; set; }
+        [JsonPropertyName("price_overview")] public Price Prices { get; set; }
 
         [JsonIgnore] public string? GetGenreText { get { return Genres == null || Genres.Count == 0 ? null : string.Join(", ", Genres.Select(g => g.Description)); } }
         [JsonIgnore] public string? GetCategoriesText { get { return Categories == null || Categories.Count == 0 ? null : string.Join(", ", Categories.Select(c => c.Description)); } }
@@ -37,6 +38,31 @@ namespace GameDealApp.Main_Features.Models
                 if(string.IsNullOrEmpty(ratings)) return null;
                 return ratings; 
             } }
+
+        [JsonIgnore] public decimal FinalPrice { get { return Prices?.FinalPriceNF != null ? Prices.FinalPriceNF / 100 : 0; } }
+        [JsonIgnore] public decimal OriginalPrice { get { return Prices?.OriginalPriceNF != null ? Prices.OriginalPriceNF / 100 : 0; } }
+        [JsonIgnore] public string FinalPriceText 
+        { get 
+            {
+            if (FinalPrice == 0) return "Free";
+            return $"{FinalPrice:C}"; 
+            } 
+        }
+
+        [JsonIgnore] public string OriginalPriceText 
+        { get 
+            {
+                if (OriginalPrice == 0) return "Free";
+                return $"{OriginalPrice:C}"; 
+            } 
+        }
+
+    }
+
+    public class Price
+    {
+        [JsonPropertyName("initial")] public decimal OriginalPriceNF { get; set; } 
+        [JsonPropertyName("final")] public decimal FinalPriceNF { get; set; } 
 
     }
 

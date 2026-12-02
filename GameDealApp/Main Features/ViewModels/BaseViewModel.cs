@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using GameDealApp.Main_Features.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,6 +13,9 @@ namespace GameDealApp.Main_Features.ViewModels
 
         [ObservableProperty]
         int appId;
+
+        [ObservableProperty]
+        FavoriteGame favorite = new ();
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotBusy))]

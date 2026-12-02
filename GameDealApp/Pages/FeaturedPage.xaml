@@ -37,18 +37,17 @@
                             <VisualStateGroup Name="Normal">
 
                                 <VisualState Name="Normal">
-
                                     <VisualState.Setters>
                                         <Setter Property="BackgroundColor" Value="#16505E"/>
-                                        <Setter TargetName="ImageRow"  Property="Grid.RowSpan" Value="3"/>
-                                        <Setter TargetName="InfoRow"   Property="IsVisible"       Value="False" />
-                                        <Setter TargetName="ButtonRow" Property="IsVisible"       Value="False"/>
+                                        <Setter TargetName="ImageRow"  Property="Grid.RowSpan"  Value="3"/>
+                                        <Setter TargetName="InfoRow"   Property="IsVisible"     Value="False" />
+                                        <Setter TargetName="ButtonRow" Property="IsVisible"     Value="False"/>
                                     </VisualState.Setters>
                                 </VisualState>
                                 
                                 <VisualState Name="Selected">
                                     <VisualState.Setters>
-                                        <Setter Property="BackgroundColor" Value="#16505E" />
+                                        <Setter Property="BackgroundColor" Value="#16505E"/>
                                         <Setter TargetName="ImageRow"  Property="Grid.RowSpan" Value="1" />
                                         <Setter TargetName="InfoRow"   Property="IsVisible"    Value="True" />
                                         <Setter TargetName="ButtonRow" Property="IsVisible"    Value="True" />
@@ -70,15 +69,15 @@
                                 <Label Grid.Row="0" Grid.Column="1" Text="{Binding Name}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
 
                                 <Label Grid.Row="1" Grid.Column="0" Text="Current Steam Price:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding FinalPrice, StringFormat='{0:C}', TargetNullValue='Free'}" HorizontalTextAlignment="Center" 
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding FinalPriceText}" HorizontalTextAlignment="Center" 
                                        VerticalTextAlignment="Center"/>
 
                                 <Label Grid.Row="2" Grid.Column="0" Text="Original Steam Price:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding OriginalPrice, StringFormat='{0:C}', TargetNullValue='Free'}"
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding OriginalPriceText}"
                                     HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
 
                                 <Label Grid.Row="3" Grid.Column="0" Text="Discounted Steam Price:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                <Label Grid.Row="3" Grid.Column="1" Text="{Binding DiscountPercent, StringFormat='-{0}% off', TargetNullValue='N/A'}" HorizontalTextAlignment="Center"
+                                <Label Grid.Row="3" Grid.Column="1" Text="{Binding DiscountText}" HorizontalTextAlignment="Center"
                                     VerticalTextAlignment="Center"/>
 
                             </Grid>
@@ -96,7 +95,7 @@
 
         </CollectionView>
 
-        <Button x:DataType="viewmodel:SteamViewModel" Grid.Row="0" Command="{Binding GetSteamFeaturedResponsesCommand}" Text="Reload"/>
+        <Button x:DataType="viewmodel:SteamViewModel" Grid.Row="2" Command="{Binding GetSteamFeaturedResponsesCommand}" Text="Reload"/>
         <ActivityIndicator IsVisible="{Binding IsBusy}" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center" VerticalOptions="Center" 
                            IsRunning="{Binding IsBusy}" Grid.RowSpan="2" Grid.ColumnSpan="2"/>
     </Grid>

@@ -17,7 +17,7 @@
         <VerticalStackLayout Grid.Row="1" Spacing="20" Padding="64" MaximumWidthRequest="800">
             <Button Text="Featured Games" Command="{Binding GoToFeaturedCommand}"/>
             <Button Text="Search for a Game" Command="{Binding GoToSearchCommand}"/>
-            <Button Text="Favorites"/>
+            <Button Text="Favorites" Command="{Binding GoToFavoriteCommand}"/>
         </VerticalStackLayout>
 
     </Grid>
