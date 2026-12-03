@@ -21,6 +21,13 @@ namespace GameDealApp.DB
             gameContext.SaveChangesAsync();
         }
 
+        public bool Contains(int id)
+        {
+            var favorite = gameContext.FavoriteGames.Find(id);
+
+            return favorite != null;
+        }
+
         public bool Add(FavoriteGame favorite)
         {
             foreach(var index in gameContext.FavoriteGames)

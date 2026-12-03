@@ -16,14 +16,15 @@ namespace GameDealApp.Main_Features.ViewModels
     {
         IConnectivity connectivity;
         AppDetailsService appDetailsService;
-        
+        public FavoriteViewModel fvm { get; }
         FavoriteManager favoriteManager;
 
-        public DetailsViewModel(AppDetailsService _appDetailsService, IConnectivity _connectivity, FavoriteManager _favoriteManager)
+        public DetailsViewModel(AppDetailsService _appDetailsService, IConnectivity _connectivity, FavoriteManager _favoriteManager, FavoriteViewModel _fvm)
         {
             appDetailsService = _appDetailsService;
             connectivity = _connectivity;
             favoriteManager = _favoriteManager;
+            fvm = _fvm;
         }
 
         [ObservableProperty]
@@ -65,6 +66,9 @@ namespace GameDealApp.Main_Features.ViewModels
                     TimeAdded = DateTime.Now
                 };
 
+                fvm.Favorite = Favorite;
+                fvm.CheckIfFavorite(Favorite.Id);
+
                 await Task.Delay(2000);
             }
             catch (Exception ex)
@@ -74,27 +78,6 @@ namespace GameDealApp.Main_Features.ViewModels
             finally
             {
                 IsBusy = false;
-            }
-        }
-
-        [RelayCommand]
-        async Task CheckOnFavorite()
-        {
-            Debug.WriteLine("Trying to add favorite");
-            if (Favorite == null) return;
-
-            bool isFavorite = favoriteManager.Add(Favorite);
-
-            if (isFavorite)
-            {
-                Debug.WriteLine("Added " + Favorite.Name);
-                await Shell.Current.DisplayAlertAsync("Added", $"{Favorite.Name} has been added!", "Ok");
-            }
-            else
-            {
-                Debug.WriteLine("Removed " + Favorite.Name);
-                favoriteManager.Remove(Favorite.Id);
-                await Shell.Current.DisplayAlertAsync("Removed", $"{Favorite.Name} has been removed!", "Ok");
             }
         }
 

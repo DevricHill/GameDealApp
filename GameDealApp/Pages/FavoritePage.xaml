@@ -6,11 +6,22 @@
          xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
          xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
          x:DataType="viewmodel:FavoriteViewModel"
+         x:Name="FavoritesPage"
+         BackgroundColor="#141517"
          Title="FavoritePage">
 
 
-    <Grid RowDefinitions="*, Auto">
-        <CollectionView ItemsSource="{Binding FavoriteGameList}">
+    <Grid RowDefinitions="100, Auto, Auto">
+        
+        <Border Grid.Row="0"  VerticalOptions="Center" HorizontalOptions="Center">
+            <VerticalStackLayout Grid.Row="0">
+                <Label Text="{Binding FavoriteGameList.Count, StringFormat='Total items in Favorites: {0}'}"/>
+            </VerticalStackLayout>
+            
+        </Border>
+
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding FavoriteGameList}" SelectedItem="{Binding FavoriteSelected}" SelectionMode="Single">
             
             <CollectionView.EmptyView>
                 
@@ -23,17 +34,30 @@
             <CollectionView.ItemTemplate>
 
                 <DataTemplate x:DataType="model:FavoriteGame">
-                    <Border MaximumHeightRequest="300" MaximumWidthRequest="500">
-                    <Grid Grid.Row="0" RowDefinitions="Auto, Auto">
+                    <Border MaximumHeightRequest="{OnIdiom Phone=400, Default=800}" MaximumWidthRequest="{OnIdiom Phone=400, Default=800}" Padding="5" BackgroundColor="DarkCyan">
+                    <Grid  RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="Auto,Auto" RowSpacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                        
+                        <Image Grid.Row="0" Grid.ColumnSpan= "2" Source="{Binding Image}" Aspect="Fill" HeightRequest="{OnIdiom Phone=200, Default=400}"/>
 
-                        <Image Grid.Row="0" Source="{Binding Image}"/>
+                            <!--Details-->
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Spacing="15">
+                                <Label Text="{Binding PriceText, StringFormat='Price: {0}'}" />
 
-                        <VerticalStackLayout Grid.Row="1" Padding="10">
+                            </VerticalStackLayout>
+
+                        <!--Buttons-->
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+
+                                <Button Text="Remove" Command="{Binding Source={x:Reference FavoritesPage}, Path=BindingContext.RemoveFavoriteCommand, x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+                                <Button Text="Go To Details"  Command="{Binding Source={x:Reference FavoritesPage}, Path=BindingContext.GoToDetailsCommand, x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
                             
-                            <Label Text="{Binding PriceText}"/>
-
                         </VerticalStackLayout>
-                    </Grid>
+
+                            <Label Grid.Row="3" Text="{Binding TimeAddedText}" Padding="20"/>
+
+                        </Grid>
                     </Border>
 
                 </DataTemplate>

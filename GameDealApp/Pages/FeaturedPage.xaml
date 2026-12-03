@@ -63,10 +63,10 @@
                                 <Image Source="{Binding HeaderImage}" WidthRequest="{OnIdiom Phone = 320, Default = 460}" HeightRequest="{OnIdiom Phone = 150,Default = 215}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" />
                             </VerticalStackLayout>
 
-                            <Grid x:Name="InfoRow" Grid.Row="1" IsVisible="False" RowDefinitions="Auto, Auto,Auto,Auto" ColumnDefinitions="Auto, Auto" RowSpacing="10" ColumnSpacing="10" HorizontalOptions="Center">
-                                
+                            <Grid x:Name="InfoRow" Grid.Row="1" IsVisible="False" RowDefinitions="Auto, Auto,Auto,Auto" ColumnDefinitions="Auto, *" RowSpacing="10" ColumnSpacing="10" HorizontalOptions="Center" MaximumWidthRequest="{OnIdiom Phone=300}">
+                               
                                 <Label Grid.Row="0" Grid.Column="0" Text="Game Name:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Name}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Name}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" LineBreakMode="CharacterWrap"/>
 
                                 <Label Grid.Row="1" Grid.Column="0" Text="Current Steam Price:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                                 <Label Grid.Row="1" Grid.Column="1" Text="{Binding FinalPriceText}" HorizontalTextAlignment="Center" 
@@ -95,7 +95,7 @@
 
         </CollectionView>
 
-        <Button x:DataType="viewmodel:SteamViewModel" Grid.Row="2" Command="{Binding GetSteamFeaturedResponsesCommand}" Text="Reload"/>
+        <Button Grid.Row="2" Command="{Binding GetSteamFeaturedResponsesCommand}" Text="Reload"/>
         <ActivityIndicator IsVisible="{Binding IsBusy}" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center" VerticalOptions="Center" 
                            IsRunning="{Binding IsBusy}" Grid.RowSpan="2" Grid.ColumnSpan="2"/>
     </Grid>

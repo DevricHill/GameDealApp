@@ -8,7 +8,7 @@
              x:Name="Menu"
              BackgroundColor="#141517"
              >
-    <Grid RowDefinitions="0.15*,*,*">
+    <Grid RowDefinitions="0.15*,*">
         
         <Border Grid.Row="0">
             <Label Text="Check Out The Games" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="36" BackgroundColor="#103B45"/>

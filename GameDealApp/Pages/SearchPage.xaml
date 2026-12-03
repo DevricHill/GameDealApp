@@ -57,10 +57,10 @@
                             <Grid RowDefinitions="Auto, *, Auto" RowSpacing="2" Padding="5" Background="#103B45">
 
                                 <VerticalStackLayout x:Name="ImageColumn" Grid.Row="0" Grid.RowSpan="3">
-                                    <Image Source="{Binding Image}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" MaximumWidthRequest="920"/>
+                                    <Image Source="{Binding Image}" Aspect="AspectFit" WidthRequest="{OnIdiom Phone=231, Default=400}" HeightRequest="{OnIdiom Phone=87, Default=150}"/>
                                 </VerticalStackLayout>
 
-                                <Grid Grid.Row="1" x:Name="InfoColumn" RowDefinitions="Auto,Auto,Auto" Padding="10" MaximumWidthRequest="920" VerticalOptions="Center" HorizontalOptions="Center">
+                                <Grid Grid.Row="1" x:Name="InfoColumn" RowDefinitions="Auto,Auto,Auto" Padding="10" MaximumWidthRequest="200" VerticalOptions="Center" HorizontalOptions="Center">
                                     <Label Grid.Row="0" Text="{Binding ItemName}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
                                     <Label Grid.Row="1" Text="{Binding PriceText}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
                                     

@@ -17,6 +17,13 @@ namespace GameDealApp.Main_Features.Models
         public DateTime TimeAdded { get; set; }
 
         [NotMapped] public string PriceText { get { return Price > 0 ? $"{Price:C}" : "Free"; } }
+        [NotMapped] public string TimeAddedText { 
+            get 
+            {
+                DateOnly dateOnly = DateOnly.FromDateTime(TimeAdded);
+                return "Date added: " +dateOnly.ToShortDateString();
+            }  
+        }
 
     }
 }

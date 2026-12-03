@@ -7,6 +7,7 @@
              xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
              xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
              x:DataType="viewmodel:DetailsViewModel"
+             x:Name="Details"
              BackgroundColor="#141517">
 
     <ScrollView>
@@ -45,8 +46,23 @@
             </Grid>
 
             <!--Game Different Cost-->
-            <Grid Grid.Row="3">
-                <Button Text="Save as Favorite" Command="{Binding CheckOnFavoriteCommand}"/>
+
+            <Border Grid.Row="3">
+                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="5">
+                
+                </Grid>
+            </Border>
+            
+            <!--Save/Remove Game As Favorite-->
+            <Grid Grid.Row="4">
+                <Button Text="{Binding fvm.FavoriteText}" Command="{Binding fvm.CheckOnFavoriteCommand}" MaximumWidthRequest="200">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding fvm.IsFavorite}" Value="True">
+                            <Setter Property="BackgroundColor" Value="Green"/>
+                            <Setter Property="TextColor" Value="Gold"/>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
             </Grid>
 
         </Grid>
