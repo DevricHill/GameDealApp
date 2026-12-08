@@ -36,7 +36,7 @@
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup Name="Normal">
 
-                                <VisualState Name="Normal">
+                                <VisualState Name="CommonStates">
                                     <VisualState.Setters>
                                         <Setter Property="BackgroundColor" Value="#16505E"/>
                                         <Setter TargetName="ImageRow"  Property="Grid.RowSpan"  Value="3"/>
@@ -57,7 +57,8 @@
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
 
-                        <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto" Padding="0" RowSpacing="16">
+                        
+                        <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" Padding="0" RowSpacing="16">
 
                             <VerticalStackLayout x:Name="ImageRow" Grid.Row="0" Grid.RowSpan="3" Spacing="10">
                                 <Image Source="{Binding HeaderImage}" WidthRequest="{OnIdiom Phone = 320, Default = 460}" HeightRequest="{OnIdiom Phone = 150,Default = 215}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" />
@@ -81,9 +82,9 @@
                                     VerticalTextAlignment="Center"/>
 
                             </Grid>
+                            
                             <Button x:Name="ButtonRow" IsVisible="False" Grid.Row="2" Text="Get More Details" WidthRequest="200" HeightRequest="45"
-                                BackgroundColor="LightGreen"
-                                    
+                                BackgroundColor="LightGreen"                               
                                 Command="{Binding Source={x:Reference Featured},
                                 Path=BindingContext.GoToDetailsCommand,
                                 x:DataType={x:Null}}"/>

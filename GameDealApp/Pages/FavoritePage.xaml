@@ -11,7 +11,7 @@
          Title="FavoritePage">
 
 
-    <Grid RowDefinitions="100, Auto, Auto">
+    <Grid RowDefinitions="100, *, Auto">
         
         <Border Grid.Row="0"  VerticalOptions="Center" HorizontalOptions="Center">
             <VerticalStackLayout Grid.Row="0">
@@ -20,7 +20,7 @@
             
         </Border>
 
-
+        
         <CollectionView Grid.Row="1" ItemsSource="{Binding FavoriteGameList}" SelectedItem="{Binding FavoriteSelected}" SelectionMode="Single">
             
             <CollectionView.EmptyView>
@@ -30,20 +30,19 @@
                 </StackLayout>
 
             </CollectionView.EmptyView>
-
+            
             <CollectionView.ItemTemplate>
-
                 <DataTemplate x:DataType="model:FavoriteGame">
-                    <Border MaximumHeightRequest="{OnIdiom Phone=400, Default=800}" MaximumWidthRequest="{OnIdiom Phone=400, Default=800}" Padding="5" BackgroundColor="DarkCyan">
-                    <Grid  RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="Auto,Auto" RowSpacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border MaximumHeightRequest="{OnIdiom Phone=400, Default=600}" MaximumWidthRequest="{OnIdiom Phone=400, Default=600}" Padding="5" BackgroundColor="DarkCyan">
+                    
+                        <Grid  RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="Auto,Auto" RowSpacing="10" HorizontalOptions="Center" VerticalOptions="Center">
                         
-                        <Image Grid.Row="0" Grid.ColumnSpan= "2" Source="{Binding Image}" Aspect="Fill" HeightRequest="{OnIdiom Phone=200, Default=400}"/>
+                        <Image Grid.Row="0" Grid.ColumnSpan= "2" Source="{Binding Image}" Aspect="Fill" HeightRequest="{OnIdiom Phone=200, Default=250}"/>
 
-                            <!--Details-->
-                            <VerticalStackLayout Grid.Row="1" Grid.Column="0" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Spacing="15">
-                                <Label Text="{Binding PriceText, StringFormat='Price: {0}'}" />
-
-                            </VerticalStackLayout>
+                        <!--Details-->
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="{Binding PriceText, StringFormat='Price: {0}'}" />
+                        </VerticalStackLayout>
 
                         <!--Buttons-->
                         <VerticalStackLayout Grid.Row="1" Grid.Column="1" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
@@ -55,16 +54,17 @@
                             
                         </VerticalStackLayout>
 
-                            <Label Grid.Row="3" Text="{Binding TimeAddedText}" Padding="20"/>
+                            <Label Grid.Row="2" Text="{Binding TimeAddedText}" Padding="20"/>
 
                         </Grid>
+                        
                     </Border>
 
                 </DataTemplate>
 
             </CollectionView.ItemTemplate>
         </CollectionView>
-        
+       
         
     </Grid>
 

@@ -48,9 +48,20 @@
             <!--Game Different Cost-->
 
             <Border Grid.Row="3">
-                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="5">
-                
-                </Grid>
+                <CollectionView SelectionMode="Single" Grid.Row="1" HorizontalScrollBarVisibility="Always" Margin="10" MaximumHeightRequest="200">
+
+                    <CollectionView.EmptyView>
+
+                        <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+
+                            <Image  Grid.Row="1" Source="nodata.png" Aspect="AspectFill" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                        </StackLayout>
+
+                    </CollectionView.EmptyView>
+
+                    
+                </CollectionView>
             </Border>
             
             <!--Save/Remove Game As Favorite-->
