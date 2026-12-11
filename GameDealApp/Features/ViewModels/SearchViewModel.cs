@@ -2,7 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using GameDealApp.Features.DTO;
 using GameDealApp.Features.Service;
-using GameDealApp.Main_Features.Models;
 using System.Collections.ObjectModel;
 
 
@@ -23,11 +22,11 @@ namespace GameDealApp.Features.ViewModels
 
 
         [ObservableProperty]
-        SearchedGame? selectedGame;
+        GameCardsDto? selectedGame;
 
-        partial void OnSelectedGameChanged(SearchedGame? value)
+        partial void OnSelectedGameChanged(GameCardsDto? value)
         {
-            AppId = value?.ItemId ?? 0;
+            AppId = value?.AppId ?? 0;
         }
 
 
