@@ -1,27 +1,25 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GameDealApp.Features.DTO;
+using GameDealApp.Features.Service;
 using GameDealApp.Main_Features.Models;
-using GameDealApp.Main_Features.Services;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Text;
 
-namespace GameDealApp.Main_Features.ViewModels
+
+namespace GameDealApp.Features.ViewModels
 {
     public partial class SearchViewModel : BaseViewModel
     {
-        SearchService service;
+        IGameDealApiService service;
         IConnectivity connectivity;
 
-        public SearchViewModel(SearchService _service, IConnectivity _connectivity)
+        public SearchViewModel(IGameDealApiService _service, IConnectivity _connectivity)
         {
             service = _service;
             connectivity = _connectivity;
         }
 
-        public ObservableCollection<SearchedGame> ListSearched { get; } = new ObservableCollection<SearchedGame>();
+        public ObservableCollection<GameCardsDto> ListSearched { get; } = new ObservableCollection<GameCardsDto>();
 
 
         [ObservableProperty]
@@ -29,7 +27,7 @@ namespace GameDealApp.Main_Features.ViewModels
 
         partial void OnSelectedGameChanged(SearchedGame? value)
         {
-           AppId = value?.ItemId ?? 0;
+            AppId = value?.ItemId ?? 0;
         }
 
 
@@ -38,13 +36,13 @@ namespace GameDealApp.Main_Features.ViewModels
         {
             if (IsBusy) return;
 
-            if (string.IsNullOrEmpty(GameName)) 
+            if (string.IsNullOrEmpty(GameName))
             {
                 await Shell.Current.DisplayAlertAsync("Unfilled Searchbar", "Please fill in the search bar with the gane you want to find.", "Ok");
-                return; 
+                return;
             }
 
-            if(connectivity.NetworkAccess != NetworkAccess.Internet)
+            if (connectivity.NetworkAccess != NetworkAccess.Internet)
             {
                 await Shell.Current.DisplayAlertAsync("No Internet", "Please connect to the interent!", "Ok");
                 return;
@@ -55,7 +53,7 @@ namespace GameDealApp.Main_Features.ViewModels
                 IsBusy = true;
                 ListSearched.Clear();
 
-                var list = await service.GetSteamSearchedGamesAsync(GameName);
+                var list = await service.SearchGamesAsync(GameName);
 
                 if (list == null || list.Count == 0) return;
 
@@ -73,14 +71,14 @@ namespace GameDealApp.Main_Features.ViewModels
         }
 
         [RelayCommand]
-        async Task GoToDetailsAsync()
+        async Task GoToDetailsAsync(GameCardsDto? game)
         {
-            if (AppId == 0) return;
+            if (game == null || game.AppId == 0) return;
 
             
             await Shell.Current.GoToAsync(nameof(DetailsPage), true, new Dictionary<string, object>
             {
-                { "AppId", AppId }
+                { "AppId", game.AppId }
             });
         }
 

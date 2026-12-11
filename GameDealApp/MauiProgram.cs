@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Maui;
-using GameDealApp.DB;
-using GameDealApp.Main_Features.Services;
-using GameDealApp.Main_Features.ViewModels;
+using GameDealApp.Features.DB;
+using GameDealApp.Features.Service;
+using GameDealApp.Features.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -12,6 +12,7 @@ namespace GameDealApp
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
             builder
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkitMediaElement(isAndroidForegroundServiceEnabled: false)
@@ -25,10 +26,20 @@ namespace GameDealApp
     		builder.Logging.AddDebug();
 #endif
 
-            
+            string baseUrl = DeviceInfo.Platform == DevicePlatform.Android
+            ? "http://10.0.2.2:5257/api/games/"
+            : "http://localhost:5257/api/games/";
 
+            builder.Services.AddSingleton(sp => new HttpClient
+            {
+                BaseAddress = new Uri(baseUrl),
+                Timeout = TimeSpan.FromSeconds(15)
+            });
+
+
+            builder.Services.AddSingleton<IGameDealApiService, GameDealApiService>();
             builder.Services.AddSingleton<IConnectivity>(Connectivity.Current);
-            builder.Services.AddSingleton<HttpClient>();
+            
 
             builder.Services.AddSingleton<MenuViewModel>();
             builder.Services.AddTransient<SearchViewModel>();
@@ -37,12 +48,6 @@ namespace GameDealApp
             builder.Services.AddTransient<DetailsViewModel>();
             builder.Services.AddSingleton<FavoriteViewModel>();
             
-
-            builder.Services.AddSingleton<SteamServices>();
-            builder.Services.AddSingleton<AppDetailsService>();
-            builder.Services.AddSingleton<SearchService>();
-
-           
 
             builder.Services.AddSingleton<MainPage>();
             builder.Services.AddTransient<SearchPage>();

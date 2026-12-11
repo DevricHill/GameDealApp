@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
-namespace GameDealApp.Main_Features.Models
+namespace GameDealApp.Features.DB
 {
     public class FavoriteGame
     {

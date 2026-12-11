@@ -1,10 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using GameDealApp.Main_Features.Models;
+using GameDealApp.Features.DB;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace GameDealApp.Main_Features.ViewModels
+namespace GameDealApp.Features.ViewModels
 {
     public partial class BaseViewModel : ObservableObject
     {

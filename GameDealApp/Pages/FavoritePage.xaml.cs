@@ -1,4 +1,4 @@
-using GameDealApp.Main_Features.ViewModels;
+using GameDealApp.Features.ViewModels;
 
 namespace GameDealApp;
 

@@ -1,14 +1,14 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using GameDealApp.DB;
-using GameDealApp.Main_Features.Models;
+using GameDealApp.Features.DB;
+using GameDealApp.Features.Service;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Text;
 
-namespace GameDealApp.Main_Features.ViewModels
+namespace GameDealApp.Features.ViewModels
 {
     public partial class FavoriteViewModel : BaseViewModel
     {

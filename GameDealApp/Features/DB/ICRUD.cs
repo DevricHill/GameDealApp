@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace GameDealApp.Main_Features.Services
+namespace GameDealApp.Features.DB
 {
     public interface ICRUD<T> where T : class
     {

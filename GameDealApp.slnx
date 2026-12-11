@@ -1,6 +1,4 @@
 <Solution>
-  <Project Path="../GameDealAPI/GameDealAPI.csproj" Id="92853748-ae21-4904-949f-0f672cc5f2f1" />
-  <Project Path="../GameML_Model/GameML_Model.csproj" Id="6866d99d-66a6-43cd-bcf6-61800763f22f" />
   <Project Path="GameDealApp/GameDealApp.csproj">
     <Deploy Solution="Debug|*" />
   </Project>

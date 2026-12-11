@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GameDealApp.MainPage"
-             xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
+             xmlns:viewmodel="clr-namespace:GameDealApp.Features.ViewModels"
              xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
              x:DataType="viewmodel:MenuViewModel"
              x:Name="Menu"

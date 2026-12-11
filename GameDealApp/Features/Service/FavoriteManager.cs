@@ -1,11 +1,10 @@
-﻿using GameDealApp.Main_Features.Models;
-using GameDealApp.Main_Features.Services;
+﻿using GameDealApp.Features.DB;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 
-namespace GameDealApp.DB
+namespace GameDealApp.Features.Service
 {
     public class FavoriteManager : ICRUD<FavoriteGame>
     {

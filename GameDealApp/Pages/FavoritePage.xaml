@@ -3,9 +3,9 @@
          xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
          xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
          x:Class="GameDealApp.FavoritePage"
-         xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
-         xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
-         x:DataType="viewmodel:FavoriteViewModel"
+         xmlns:viewmodel="clr-namespace:GameDealApp.Features"
+         xmlns:model="clr-namespace:GameDealApp.Features.DB"
+         x:DataType="model:FavoriteGame"
          x:Name="FavoritesPage"
          BackgroundColor="#141517"
          Title="FavoritePage">
@@ -32,7 +32,8 @@
             </CollectionView.EmptyView>
             
             <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="model:FavoriteGame">
+                <DataTemplate>
+                    
                     <Border MaximumHeightRequest="{OnIdiom Phone=400, Default=600}" MaximumWidthRequest="{OnIdiom Phone=400, Default=600}" Padding="5" BackgroundColor="DarkCyan">
                     
                         <Grid  RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="Auto,Auto" RowSpacing="10" HorizontalOptions="Center" VerticalOptions="Center">

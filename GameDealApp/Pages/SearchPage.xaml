@@ -3,8 +3,8 @@
         xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
         xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
         x:Class="GameDealApp.SearchPage"
-        xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
-        xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
+        xmlns:viewmodel="clr-namespace:GameDealApp.Features.ViewModels"
+        xmlns:model="clr-namespace:GameDealApp.Features.DTO"
         x:DataType="viewmodel:SearchViewModel"
         x:Name="Search"
         Title="SearchPage"
@@ -28,7 +28,7 @@
                 </CollectionView.EmptyView>
 
                 <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="model:SearchedGame">
+                    <DataTemplate x:DataType="model:GameCardsDto">
                         <Border>
 
                             <VisualStateManager.VisualStateGroups>
@@ -57,17 +57,17 @@
                             <Grid RowDefinitions="Auto, *, Auto" RowSpacing="2" Padding="5" Background="#103B45">
 
                                 <VerticalStackLayout x:Name="ImageColumn" Grid.Row="0" Grid.RowSpan="3">
-                                    <Image Source="{Binding Image}" Aspect="AspectFit" WidthRequest="{OnIdiom Phone=231, Default=400}" HeightRequest="{OnIdiom Phone=87, Default=150}"/>
+                                    <Image Source="{Binding HeaderImageUrl}" Aspect="AspectFit" WidthRequest="{OnIdiom Phone=231, Default=400}" HeightRequest="{OnIdiom Phone=87, Default=150}"/>
                                 </VerticalStackLayout>
 
                                 <Grid Grid.Row="1" x:Name="InfoColumn" RowDefinitions="Auto,Auto,Auto" Padding="10" MaximumWidthRequest="200" VerticalOptions="Center" HorizontalOptions="Center">
-                                    <Label Grid.Row="0" Text="{Binding ItemName}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
-                                    <Label Grid.Row="1" Text="{Binding PriceText}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
+                                    <Label Grid.Row="0" Text="{Binding Name}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
+                                    <Label Grid.Row="1" Text="{Binding FinalPrice, StringFormat='{0:C}'}" HorizontalTextAlignment="Center" TextColor="#A9C7CF"/>
                                     
                                 </Grid>
 
-                                <Button x:DataType="viewmodel:SearchViewModel" x:Name="ButtonColumn" Grid.Row="2" Text="Show More Details" HorizontalOptions="Center" VerticalOptions="Center" 
-                                        Command="{Binding Source={x:Reference Search}, Path=BindingContext.GoToDetailsCommand, x:DataType={x:Null}}"/>
+                                <Button x:Name="ButtonColumn" Grid.Row="2" Text="Show More Details" HorizontalOptions="Center" VerticalOptions="Center" 
+                                        Command="{Binding Source={x:Reference Search}, Path=BindingContext.GoToDetailsCommand, x:DataType={x:Null}}" CommandParameter="{Binding .}"/>
 
                             </Grid>
                         </Border>

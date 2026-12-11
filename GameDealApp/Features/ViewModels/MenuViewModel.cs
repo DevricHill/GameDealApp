@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace GameDealApp.Main_Features.ViewModels
+namespace GameDealApp.Features.ViewModels
 {
     public partial class MenuViewModel : BaseViewModel
     {

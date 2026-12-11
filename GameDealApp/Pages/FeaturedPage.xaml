@@ -4,8 +4,8 @@
             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
             x:Class="GameDealApp.FeaturedPage"
-            xmlns:viewmodel="clr-namespace:GameDealApp.Main_Features.ViewModels"
-            xmlns:model="clr-namespace:GameDealApp.Main_Features.Models"
+            xmlns:viewmodel="clr-namespace:GameDealApp.Features.ViewModels"
+            xmlns:model="clr-namespace:GameDealApp.Features.DTO"
             x:DataType="viewmodel:SteamViewModel"
             x:Name="Featured"
             BackgroundColor="#141517"
@@ -29,7 +29,7 @@
 
             <CollectionView.ItemTemplate>
 
-                <DataTemplate x:DataType="model:FeaturedItem">
+                <DataTemplate x:DataType="model:GameCardsDto">
 
                     <Border Padding="8" StrokeThickness="1" StrokeShape="RoundRectangle 12" BackgroundColor="#103B45" Margin="0,0,0,6">
 
@@ -61,7 +61,7 @@
                         <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" Padding="0" RowSpacing="16">
 
                             <VerticalStackLayout x:Name="ImageRow" Grid.Row="0" Grid.RowSpan="3" Spacing="10">
-                                <Image Source="{Binding HeaderImage}" WidthRequest="{OnIdiom Phone = 320, Default = 460}" HeightRequest="{OnIdiom Phone = 150,Default = 215}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                                <Image Source="{Binding HeaderImageUrl}" WidthRequest="{OnIdiom Phone = 320, Default = 460}" HeightRequest="{OnIdiom Phone = 150,Default = 215}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" />
                             </VerticalStackLayout>
 
                             <Grid x:Name="InfoRow" Grid.Row="1" IsVisible="False" RowDefinitions="Auto, Auto,Auto,Auto" ColumnDefinitions="Auto, *" RowSpacing="10" ColumnSpacing="10" HorizontalOptions="Center" MaximumWidthRequest="{OnIdiom Phone=300}">
@@ -70,15 +70,15 @@
                                 <Label Grid.Row="0" Grid.Column="1" Text="{Binding Name}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" LineBreakMode="CharacterWrap"/>
 
                                 <Label Grid.Row="1" Grid.Column="0" Text="Current Steam Price:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding FinalPriceText}" HorizontalTextAlignment="Center" 
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding FinalPrice, StringFormat='{0:C}'}" HorizontalTextAlignment="Center" 
                                        VerticalTextAlignment="Center"/>
 
                                 <Label Grid.Row="2" Grid.Column="0" Text="Original Steam Price:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding OriginalPriceText}"
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding OriginalPrice, StringFormat='{0:C}'}"
                                     HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
 
                                 <Label Grid.Row="3" Grid.Column="0" Text="Discounted Steam Price:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                                <Label Grid.Row="3" Grid.Column="1" Text="{Binding DiscountText}" HorizontalTextAlignment="Center"
+                                <Label Grid.Row="3" Grid.Column="1" Text="{Binding DiscountPercentage}" HorizontalTextAlignment="Center"
                                     VerticalTextAlignment="Center"/>
 
                             </Grid>

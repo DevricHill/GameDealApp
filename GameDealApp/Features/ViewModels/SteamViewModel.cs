@@ -1,35 +1,32 @@
 ﻿
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using GameDealApp.Main_Features.Models;
-using GameDealApp.Main_Features.Services;
-using System;
-using System.Collections.Generic;
+using GameDealApp.Features.DTO;
+using GameDealApp.Features.Service;
 using System.Collections.ObjectModel;
-using System.Text;
-
-namespace GameDealApp.Main_Features.ViewModels
+using System.Diagnostics;
+namespace GameDealApp.Features.ViewModels
 {
     public partial class SteamViewModel : BaseViewModel
     {
-        SteamServices steamServices;
+        IGameDealApiService service;
         IConnectivity connectivity;
 
-        public SteamViewModel(SteamServices _steamServices, IConnectivity _connectivity)
+        public SteamViewModel(IGameDealApiService _service, IConnectivity _connectivity)
         {
-            steamServices = _steamServices;
+            service = _service;
             connectivity = _connectivity;
         }
 
-        public ObservableCollection<FeaturedItem> FeaturedItemList { get; } = new ObservableCollection<FeaturedItem>();
+        public ObservableCollection<GameCardsDto> FeaturedItemList { get; } = new ObservableCollection<GameCardsDto>();
 
         [ObservableProperty]
-        FeaturedItem? selectedItem;
+        GameCardsDto? selectedItem;
 
 
-        partial void OnSelectedItemChanged(FeaturedItem? value)
+        partial void OnSelectedItemChanged(GameCardsDto? value)
         {
-            AppId = value?.Id ?? 0;
+            AppId = value?.AppId ?? 0;
         }
 
         [RelayCommand]
@@ -46,7 +43,7 @@ namespace GameDealApp.Main_Features.ViewModels
             try
             {
                 IsBusy = true;
-                var list = await steamServices.GetSteamFeaturedResponseAsync();
+                var list = await service.GetFeaturedGamesAsync();
                 FeaturedItemList.Clear();
 
                 foreach (var response in list)

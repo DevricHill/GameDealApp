@@ -1,39 +1,36 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using GameDealApp.DB;
-using GameDealApp.Main_Features.Models;
-using GameDealApp.Main_Features.Services;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+using GameDealApp.Features.DB;
+using GameDealApp.Features.DTO;
+using GameDealApp.Features.Service;
 using System.Diagnostics;
-using System.Text;
 
-namespace GameDealApp.Main_Features.ViewModels
+
+namespace GameDealApp.Features.ViewModels
 {
     [QueryProperty(nameof(AppId), "AppId")]
     public partial class DetailsViewModel : BaseViewModel
     {
         IConnectivity connectivity;
-        AppDetailsService appDetailsService;
+        IGameDealApiService service;
         public FavoriteViewModel fvm { get; }
         FavoriteManager favoriteManager;
 
-        public DetailsViewModel(AppDetailsService _appDetailsService, IConnectivity _connectivity, FavoriteManager _favoriteManager, FavoriteViewModel _fvm)
+        public DetailsViewModel(IGameDealApiService _service, IConnectivity _connectivity, FavoriteManager _favoriteManager, FavoriteViewModel _fvm)
         {
-            appDetailsService = _appDetailsService;
+            service = _service;
             connectivity = _connectivity;
             favoriteManager = _favoriteManager;
             fvm = _fvm;
         }
 
         [ObservableProperty]
-        AppDetails? currentDetails;
+        GameDetailsDto? currentDetails;
 
-        protected override void AppIdChange(int value)
+        protected override async void AppIdChange(int value)
         {
             if (value == 0) return;
-            GetAppDetailsCommand.Execute(null);
+            await GetAppDetailsAsync();
         }
 
         [RelayCommand]
@@ -52,19 +49,30 @@ namespace GameDealApp.Main_Features.ViewModels
             try
             {
                 IsBusy = true;
-                CurrentDetails = await appDetailsService.GetAppDetailsAsync(AppId.ToString());
 
-                if (CurrentDetails == null) return;
+                
+
+                CurrentDetails = await service.GetGameDetailsAsync(AppId);
+
+                Debug.Print($"Detailed AppID: {CurrentDetails.AppId}");
+
+                if (CurrentDetails == null)
+                {
+                    await Shell.Current.DisplayAlertAsync("Info is Empty", "Error Occured", "Ok");
+                    return;
+                }
 
                 Favorite = new FavoriteGame
                 {
                     Id = AppId,
                     Name = CurrentDetails.Name,
                     Description = CurrentDetails.ShortDescription,
-                    Image = CurrentDetails.HeaderImage,
-                    Price = CurrentDetails.FinalPrice,
+                    Image = CurrentDetails.HeaderImageUrl,
+                    Price = CurrentDetails.CurrentPrice,
                     TimeAdded = DateTime.Now
                 };
+
+                
 
                 fvm.Favorite = Favorite;
                 fvm.CheckIfFavorite(Favorite.Id);

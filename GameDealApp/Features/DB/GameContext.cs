@@ -1,10 +1,9 @@
-﻿using GameDealApp.Main_Features.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace GameDealApp.Main_Features.Services
+namespace GameDealApp.Features.DB
 {
     public class GameContext : DbContext
     {
