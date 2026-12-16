@@ -9,7 +9,7 @@
             x:DataType="viewmodel:SteamViewModel"
             x:Name="Featured"
             BackgroundColor="#141517"
-            Title="FeaturedPage">
+            Title="Featured Games">
 
 
     <Grid RowDefinitions="Auto, *, Auto" Padding="30" RowSpacing="10">
@@ -31,14 +31,13 @@
 
                 <DataTemplate x:DataType="model:GameCardsDto">
 
-                    <Border Padding="8" StrokeThickness="1" StrokeShape="RoundRectangle 12" BackgroundColor="#103B45" Margin="0,0,0,6">
+                    <Border>
 
                         <VisualStateManager.VisualStateGroups>
-                            <VisualStateGroup Name="Normal">
+                            <VisualStateGroup Name="CommonStates">
 
-                                <VisualState Name="CommonStates">
+                                <VisualState Name="Normal">
                                     <VisualState.Setters>
-                                        <Setter Property="BackgroundColor" Value="#16505E"/>
                                         <Setter TargetName="ImageRow"  Property="Grid.RowSpan"  Value="3"/>
                                         <Setter TargetName="InfoRow"   Property="IsVisible"     Value="False" />
                                         <Setter TargetName="ButtonRow" Property="IsVisible"     Value="False"/>
@@ -83,8 +82,7 @@
 
                             </Grid>
                             
-                            <Button x:Name="ButtonRow" IsVisible="False" Grid.Row="2" Text="Get More Details" WidthRequest="200" HeightRequest="45"
-                                BackgroundColor="LightGreen"                               
+                            <Button x:Name="ButtonRow" IsVisible="False" Grid.Row="2" Text="Get More Details" WidthRequest="200" HeightRequest="45"                               
                                 Command="{Binding Source={x:Reference Featured},
                                 Path=BindingContext.GoToDetailsCommand,
                                 x:DataType={x:Null}}"/>

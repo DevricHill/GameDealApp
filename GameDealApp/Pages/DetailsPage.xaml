@@ -3,33 +3,33 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="GameDealApp.DetailsPage"
-             Title="DetailsPage"
+             Title="Game Details"
              xmlns:viewmodel="clr-namespace:GameDealApp.Features.ViewModels"
-             xmlns:model="clr-namespace:GameDealApp.Features.ViewModels"
-             x:DataType="model:DetailsViewModel"
+             xmlns:model="clr-namespace:GameDealApp.Features.DTO"
+             x:DataType="viewmodel:DetailsViewModel"
              x:Name="Details"
              BackgroundColor="#141517">
 
     <ScrollView>
-        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10" Padding="5">
+        <Grid RowDefinitions="Auto,Auto,Auto, Auto,*,Auto" RowSpacing="10" Padding="5">
             
             <!--Game Display-->
-            <Image Grid.Row="0" Source="{Binding CurrentDetails.HeaderImageUrl}" MaximumWidthRequest="{OnIdiom Phone=900}" MaximumHeightRequest="{OnIdiom Phone=500}"/>
+            <Image Grid.Row="0" Source="{Binding CurrentDetails.HeaderImageUrl}" Aspect="AspectFit" WidthRequest="{OnIdiom Phone= 400, Default= 600}" HeightRequest="300" />
 
-            <Border Grid.Row="1" Padding="20" StrokeThickness="2" StrokeShape="RoundRectangle 12" BackgroundColor="DarkCyan" MaximumWidthRequest="{OnIdiom Phone=920}">
-                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="5">
+            <Border Grid.Row="1">
+                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="{OnIdiom Phone= 10, Default= 30}" Padding="{OnIdiom Phone=10, Default=30}">
 
                     <Label Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding CurrentDetails.Name}" HorizontalTextAlignment="Center"/>
                     <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding CurrentDetails.ShortDescription}" HorizontalTextAlignment="Center"/>
 
-                    <Label Grid.Row="2" Grid.Column="0" Text="{Binding CurrentDetails.Genres}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding CurrentDetails.Categories}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    <Label Grid.Row="2" Grid.Column="0" Text="{Binding CurrentDetails.Genres, StringFormat='Game Genres: {0}'}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding CurrentDetails.Categories, StringFormat='Game Categories: {0}'}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
 
                     <Label Grid.Row="3" Grid.Column="0" Text="Release Date:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                     <Label Grid.Row="3" Grid.Column="1" Text="{Binding CurrentDetails.ReleaseDate}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
 
                     <Label Grid.Row="4" Grid.Column="0" Text="Age Restrictions:" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding CurrentDetails.AgeRestriction, TargetNullValue='Not Avaliable'}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding CurrentDetails.AgeRestriction, TargetNullValue='Not Rated'}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
 
                 </Grid>
             </Border>
@@ -45,27 +45,52 @@
 
             </Grid>
 
+            <Grid Grid.Row="3" RowDefinitions="Auto,Auto" HorizontalOptions="Center" VerticalOptions="Center">
+                <Label Grid.Row="0" Text="{Binding CurrentDeal.Details.CheapestPriceDate, StringFormat='Cheapest Deal Date: {0:d}', TargetNullValue='No Cheapest Deal Date'}"/>
+                <Label Grid.Row="1" Text="{Binding CurrentDeal.Details.CheapestPriceEver, StringFormat='Cheapest Price: ${0}', TargetNullValue='None'}"/>
+                
+                
+            </Grid>
+
             <!--Game Different Cost-->
 
-            <Border Grid.Row="3">
-                <CollectionView SelectionMode="Single" Grid.Row="1" HorizontalScrollBarVisibility="Always" Margin="10" MaximumHeightRequest="200">
+            <Border Grid.Row="4">
+                <CollectionView SelectionMode="Single" HorizontalScrollBarVisibility="Always" Margin="10" ItemsSource="{Binding GameDealsList}">
 
                     <CollectionView.EmptyView>
 
                         <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
 
-                            <Image  Grid.Row="1" Source="nodata.png" Aspect="AspectFill" HorizontalOptions="Center" VerticalOptions="Center"/>
-
+                            <Image Source="nodata.png" Aspect="AspectFill" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="40" HeightRequest="40"/>
+                            <Label Text="No Deals information!" HorizontalOptions="Center"/>
                         </StackLayout>
 
                     </CollectionView.EmptyView>
 
-                    
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="model:StoreMixDetailDto">
+                            <Grid ColumnDefinitions="Auto,*,*,*,Auto" HorizontalOptions="Center" VerticalOptions="Center" ColumnSpacing="100" Padding="15" MaximumWidthRequest="{OnIdiom Phone=300}">
+
+                                <Image Grid.Column="0" Source="{Binding LogoUrl}" HorizontalOptions="Center" VerticalOptions="Center" Aspect="AspectFit" WidthRequest="40" HeightRequest="40" />
+                                <Label Grid.Column="1" Text="{Binding StoreInfo.StoreName}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+                                <Label Grid.Column="2" Text="{Binding StoreMeta.Savings, StringFormat='Saving: {0:P}'}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+                                <Label Grid.Column="3" Text="{Binding StoreMeta.RetailPrice, StringFormat='Full Price: {0:C}'}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+                                <Label Grid.Column="4" Text="{Binding StoreMeta.Price, StringFormat='Current Price: {0:C}'}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
                 </CollectionView>
+                
+                
+                
+                
             </Border>
             
             <!--Save/Remove Game As Favorite-->
-            <Grid Grid.Row="4">
+            <Grid Grid.Row="5">
                 <Button Text="{Binding fvm.FavoriteText}" Command="{Binding fvm.CheckOnFavoriteCommand}" MaximumWidthRequest="200">
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding fvm.IsFavorite}" Value="True">

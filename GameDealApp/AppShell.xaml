@@ -5,7 +5,24 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:GameDealApp"
     Title="GameDealApp">
-
-    <ShellContent Title="Home" ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
-
+    
+    <TabBar>
+        <Tab Title="Home" Icon="home.png">
+            <ShellContent Title="Home" ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
+        </Tab>
+            
+        <Tab Title="Featured" Icon="controller.png">
+            <ShellContent Title="Featured" ContentTemplate="{DataTemplate local:FeaturedPage}" Route="FeaturedPage" />
+        </Tab>
+        
+        <Tab Title="Search" Icon="search.png">
+            <ShellContent Title="Search" ContentTemplate="{DataTemplate local:SearchPage}" Route="SearchPage" />
+        </Tab>
+        
+        <Tab Title="Favorites" Icon="favorite.png">
+            <ShellContent Title="Favorite" ContentTemplate="{DataTemplate local:FavoritePage}" Route="FavoritePage" />
+        </Tab>
+    </TabBar>
+    
+    
 </Shell>

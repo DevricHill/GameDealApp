@@ -2,11 +2,8 @@
 using CommunityToolkit.Mvvm.Input;
 using GameDealApp.Features.DB;
 using GameDealApp.Features.Service;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Text;
 
 namespace GameDealApp.Features.ViewModels
 {

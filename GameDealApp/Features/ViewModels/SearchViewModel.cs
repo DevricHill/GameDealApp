@@ -9,13 +9,21 @@ namespace GameDealApp.Features.ViewModels
 {
     public partial class SearchViewModel : BaseViewModel
     {
-        IGameDealApiService service;
+        GameService service;
         IConnectivity connectivity;
+        CancellationTokenSource? cts;
 
-        public SearchViewModel(IGameDealApiService _service, IConnectivity _connectivity)
+        public SearchViewModel(GameService _service, IConnectivity _connectivity)
         {
             service = _service;
             connectivity = _connectivity;
+        }
+
+        private void Canceled()
+        {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = new CancellationTokenSource();
         }
 
         public ObservableCollection<GameCardsDto> ListSearched { get; } = new ObservableCollection<GameCardsDto>();
@@ -47,12 +55,14 @@ namespace GameDealApp.Features.ViewModels
                 return;
             }
 
+            Canceled();
+
             try
             {
                 IsBusy = true;
                 ListSearched.Clear();
 
-                var list = await service.SearchGamesAsync(GameName);
+                var list = await service.SearchGamesAsync(GameName, cts.Token);
 
                 if (list == null || list.Count == 0) return;
 

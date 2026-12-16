@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace GameDealApp
+﻿namespace GameDealApp
 {
     public partial class App : Application
     {

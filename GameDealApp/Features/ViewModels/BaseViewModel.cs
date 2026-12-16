@@ -1,8 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using GameDealApp.Features.DB;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GameDealApp.Features.ViewModels
 {

@@ -4,15 +4,23 @@ using CommunityToolkit.Mvvm.Input;
 using GameDealApp.Features.DTO;
 using GameDealApp.Features.Service;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 namespace GameDealApp.Features.ViewModels
 {
     public partial class SteamViewModel : BaseViewModel
     {
-        IGameDealApiService service;
+        GameService service;
         IConnectivity connectivity;
 
-        public SteamViewModel(IGameDealApiService _service, IConnectivity _connectivity)
+        CancellationTokenSource? cts;
+
+        private void Canceled()
+        {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = new CancellationTokenSource();
+        }
+
+        public SteamViewModel(GameService _service, IConnectivity _connectivity)
         {
             service = _service;
             connectivity = _connectivity;
@@ -40,10 +48,15 @@ namespace GameDealApp.Features.ViewModels
                 return;
             }
 
+            Canceled();
+
             try
             {
                 IsBusy = true;
-                var list = await service.GetFeaturedGamesAsync();
+                var list = await service.GetFeaturedGamesAsync(cts.Token);
+
+                if (cts.Token.IsCancellationRequested) return;
+
                 FeaturedItemList.Clear();
 
                 foreach (var response in list)
@@ -54,9 +67,13 @@ namespace GameDealApp.Features.ViewModels
                 
                 
             }
+            catch (OperationCanceledException)
+            {
+
+            }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlertAsync("Error", $"Could retrieve info: {ex.Message}", "Ok");
+                await Shell.Current.DisplayAlertAsync("Error", $"Could not retrieve info: {ex.Message}", "Ok");
             }
             finally
             {
@@ -76,7 +93,6 @@ namespace GameDealApp.Features.ViewModels
                 { "AppId", AppId }
             });
         }
-
 
     }
 }

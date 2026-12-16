@@ -5,6 +5,9 @@ namespace GameDealApp;
 public partial class FeaturedPage : ContentPage
 {
 	readonly SteamViewModel steamViewModel;
+
+	CancellationTokenSource cts;
+
 	public FeaturedPage(SteamViewModel vm)
 	{
 		InitializeComponent();

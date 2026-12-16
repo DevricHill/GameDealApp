@@ -7,22 +7,22 @@
         xmlns:model="clr-namespace:GameDealApp.Features.DTO"
         x:DataType="viewmodel:SearchViewModel"
         x:Name="Search"
-        Title="SearchPage"
+        Title="Search Menu"
         BackgroundColor="#141517">
 
 
     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Padding="40">
-        <SearchBar Grid.Row="0" Text="{Binding GameName}" SearchCommand="{Binding GetSearchResultCommand}" TextColor="#A9C7CF" BackgroundColor="White" SearchIconColor="#A9C7CF"/>
+        <SearchBar Grid.Row="0" Text="{Binding GameName}" SearchCommand="{Binding GetSearchResultCommand}" TextColor="#A9C7CF" BackgroundColor="White" SearchIconColor="#A9C7CF" WidthRequest="{OnIdiom Phone= 350, Default=1000}"/>
 
 
-        <Border Grid.Row="2">
+        <Border Grid.Row="2" BackgroundColor="Black">
 
-            <CollectionView ItemsSource="{Binding ListSearched}" SelectedItem="{Binding SelectedGame}" SelectionMode="Single">
+            <CollectionView ItemsSource="{Binding ListSearched}" SelectedItem="{Binding SelectedGame}" SelectionMode="Single" Margin="16">
 
                 <CollectionView.EmptyView>
 
                     <StackLayout VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="200" HeightRequest="200">
-                        <Image Source="nodata.png" Aspect="AspectFill" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label Text="Start Search" FontAttributes="Bold" FontSize="32"/>
                     </StackLayout>
 
                 </CollectionView.EmptyView>
@@ -54,7 +54,7 @@
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
 
-                            <Grid RowDefinitions="Auto, *, Auto" RowSpacing="2" Padding="5" Background="#103B45">
+                            <Grid RowDefinitions="Auto, *, Auto" RowSpacing="16" Padding="10">
 
                                 <VerticalStackLayout x:Name="ImageColumn" Grid.Row="0" Grid.RowSpan="3">
                                     <Image Source="{Binding HeaderImageUrl}" Aspect="AspectFit" WidthRequest="{OnIdiom Phone=231, Default=400}" HeightRequest="{OnIdiom Phone=87, Default=150}"/>

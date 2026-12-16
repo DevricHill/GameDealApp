@@ -11,7 +11,7 @@
             </ResourceDictionary.MergedDictionaries>
 
             <Style TargetType="Button">
-                <Setter Property="BackgroundColor" Value="#103B45" />
+                <Setter Property="BackgroundColor" Value="DarkGreen" />
                 <Setter Property="TextColor" Value="#EAF7FA" />
                 <Setter Property="BorderColor" Value="#1D5A68" />
                 <Setter Property="BorderWidth" Value="1" />
@@ -23,7 +23,17 @@
             <Style TargetType="Label">
                 <Setter Property="TextColor" Value="#EAF7FA"/>
             </Style>
-            
+
+            <Style TargetType="Border">
+                <Setter Property="BackgroundColor" Value="DarkCyan"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+                <Setter Property="MaximumHeightRequest" Value="{OnIdiom Phone=400, Default=800}"/>
+                <Setter Property="MaximumWidthRequest" Value="{OnIdiom Phone=400, Default=1000}"/>
+
+
+            </Style>
             
         </ResourceDictionary>
     </Application.Resources>

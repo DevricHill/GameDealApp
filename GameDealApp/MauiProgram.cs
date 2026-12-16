@@ -13,8 +13,7 @@ namespace GameDealApp
         {
             var builder = MauiApp.CreateBuilder();
 
-            builder
-                .UseMauiApp<App>()
+            builder.UseMauiApp<App>()
                 .UseMauiCommunityToolkitMediaElement(isAndroidForegroundServiceEnabled: false)
                 .ConfigureFonts(fonts =>
                 {
@@ -27,8 +26,8 @@ namespace GameDealApp
 #endif
 
             string baseUrl = DeviceInfo.Platform == DevicePlatform.Android
-            ? "http://10.0.2.2:5257/api/games/"
-            : "http://localhost:5257/api/games/";
+            ? "http://10.0.2.2:5257/api/"
+            : "http://localhost:5257/api/";
 
             builder.Services.AddSingleton(sp => new HttpClient
             {
@@ -37,7 +36,10 @@ namespace GameDealApp
             });
 
 
-            builder.Services.AddSingleton<IGameDealApiService, GameDealApiService>();
+            builder.Services.AddSingleton<IGameApiService, GameService>();
+            builder.Services.AddSingleton<IDealsApiService, GameService>();
+            builder.Services.AddSingleton<GameService>();
+
             builder.Services.AddSingleton<IConnectivity>(Connectivity.Current);
             
 
@@ -76,6 +78,8 @@ namespace GameDealApp
                 }
 
             }// creates game.db + tables in AppDataDirectory
+
+            
 
             return app;
         }

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace GameDealApp.Features.DTO
+﻿namespace GameDealApp.Features.DTO
 {
     public record GameCardsDto(
     int AppId,
