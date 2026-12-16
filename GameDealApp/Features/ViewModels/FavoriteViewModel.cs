@@ -39,7 +39,7 @@ namespace GameDealApp.Features.ViewModels
         [RelayCommand]
         async Task CheckOnFavorite()
         {
-            if (Favorite == null || Favorite.Id == 0) return;
+            if (Favorite is null || Favorite.Id == 0) return;
 
             if (manager.Add(Favorite))
             {
@@ -72,7 +72,7 @@ namespace GameDealApp.Features.ViewModels
         [RelayCommand]
         async Task RemoveFavorite(FavoriteGame favoriteGame)
         {
-            if (favoriteGame == null) return;
+            if (favoriteGame is null) return;
 
             manager.Remove(favoriteGame.Id);
 
