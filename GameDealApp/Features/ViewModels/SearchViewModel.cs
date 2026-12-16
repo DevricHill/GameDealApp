@@ -45,7 +45,7 @@ namespace GameDealApp.Features.ViewModels
 
             if (string.IsNullOrEmpty(GameName))
             {
-                await Shell.Current.DisplayAlertAsync("Unfilled Searchbar", "Please fill in the search bar with the gane you want to find.", "Ok");
+                await Shell.Current.DisplayAlertAsync("Unfilled Searchbar", "Please fill in the search bar with the game you want to find.", "Ok");
                 return;
             }
 
@@ -64,7 +64,11 @@ namespace GameDealApp.Features.ViewModels
 
                 var list = await service.SearchGamesAsync(GameName, cts.Token);
 
-                if (list == null || list.Count == 0) return;
+                if (list == null || list.Count == 0)
+                {
+                    await Shell.Current.DisplayAlertAsync("Does not exist!", $"The item {GameName} does not exist on steam. Please search for something else.", "Ok");
+                    return;
+                }
 
                 foreach (var item in list) ListSearched.Add(item);
 
